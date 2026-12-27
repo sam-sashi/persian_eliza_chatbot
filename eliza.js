@@ -7,6 +7,7 @@ const reset = document.getElementById("reset-btn");
 let state = {
   topic: null,
   lastQuestion: null,
+  lastResponse: null,
   history: []
 };
 
@@ -16,7 +17,8 @@ const topics = [
     words: ["دانشگاه", "دانشجو", "استاد", "کلاس", "درس", "ترم"],
     replies: [
       "این موضوع در دانشگاه چه تأثیری روی تو گذاشته؟",
-      "کدام بخش دانشگاه بیشتر ذهنت را مشغول کرده؟"
+      "کدام بخش دانشگاه بیشتر ذهنت را مشغول کرده؟",
+      "دوست داری دربارهٔ تجربه‌ات در دانشگاه بیشتر بگویی؟"
     ]
   },
   {
@@ -24,7 +26,8 @@ const topics = [
     words: ["امتحان", "آزمون", "نمره", "کنکور"],
     replies: [
       "بیشتر از خود امتحان نگرانی یا از نتیجه‌اش؟",
-      "برای این امتحان چطور آماده شدی؟"
+      "برای این امتحان چطور آماده شدی؟",
+      "فکر می‌کنی چه چیزی امتحان را برایت دشوار کرده؟"
     ]
   },
   {
@@ -109,8 +112,7 @@ const responses = {
 };
 
 function normalize(text) {
-  return text
-    .toLowerCase()
+  return text.toLowerCase()
     .replace(/[يى]/g, "ی")
     .replace(/ك/g, "ک")
     .replace(/[\u064B-\u065F\u0670]/g, "")
@@ -121,7 +123,13 @@ function normalize(text) {
 }
 
 function pick(list) {
-  return list[Math.floor(Math.random() * list.length)];
+  const options = list.filter(item => item !== state.lastResponse);
+  const answer = options.length
+    ? options[Math.floor(Math.random() * options.length)]
+    : list[Math.floor(Math.random() * list.length)];
+
+  state.lastResponse = answer;
+  return answer;
 }
 
 function detectTopic(text) {
@@ -133,73 +141,107 @@ function detectTopic(text) {
   return null;
 }
 
+function finish(answer) {
+  state.history.push({
+    bot: answer
+  });
+
+  state.history = state.history.slice(-12);
+
+  state.lastQuestion = answer.includes("؟") ? answer : null;
+
+  return answer;
+}
+
 function respond(rawText) {
   const text = normalize(rawText);
 
-  state.history.push({ user: rawText, bot: null });
+  state.history.push({ user: rawText });
 
   if (/^(سلام|درود|hello|hi)$/.test(text)) {
-    return pick(responses.greeting);
-  }
-
-  if (/(ناراحتم|غمگین|دلم گرفته|حالم بده)/.test(text)) {
-    return pick(responses.sad);
-  }
-
-  if (/(نگران|استرس|اضطراب|میترسم|می ترسم|ترسیدم)/.test(text)) {
-    return pick(responses.anxiety);
-  }
-
-  if (/(خسته ام|خسته‌ام|خسته شدم)/.test(text)) {
-    return pick(responses.tired);
-  }
-
-  if (/(خوشحالم|خوبم|عالی ام|عالی‌ام)/.test(text)) {
-    return pick(responses.happy);
-  }
-
-  if (/(چرا|دلیلش|علتش)/.test(text)) {
-    return pick(responses.why);
-  }
-
-  if (/(چون|به خاطر)/.test(text)) {
-    return pick(responses.because);
-  }
-
-  if (/(میخوام|می خوام|می‌خوام|دوست دارم)/.test(text)) {
-    return pick(responses.want);
-  }
-
-  if (/(فکر میکنم|فکر می کنم|به نظرم|به نظر من)/.test(text)) {
-    return pick(responses.think);
+    return finish(pick(responses.greeting));
   }
 
   if (/(خداحافظ|فعلا|بای|خدانگهدار)/.test(text)) {
-    return "از گفت‌وگو با تو ممنونم. اگر خواستی می‌توانی دوباره برگردی.";
+    return finish("از گفت‌وگو با تو ممنونم. اگر خواستی می‌توانی دوباره برگردی.");
+  }
+
+  if (/^(آره|اره|بله|نه|خیر|شاید|نمیدونم|نمی دونم|نمی‌دونم)$/.test(text)) {
+    if (state.lastQuestion) {
+      const previous = state.lastQuestion;
+      return finish(
+        `وقتی در جواب «${previous}» این را می‌گویی، می‌توانی کمی بیشتر توضیح بدهی؟`
+      );
+    }
+  }
+
+  if (/(ناراحتم|غمگین|دلم گرفته|حالم بده)/.test(text)) {
+    return finish(pick(responses.sad));
+  }
+
+  if (/(نگران|استرس|اضطراب|میترسم|می ترسم|ترسیدم)/.test(text)) {
+    return finish(pick(responses.anxiety));
+  }
+
+  if (/(خسته ام|خسته‌ام|خسته شدم)/.test(text)) {
+    return finish(pick(responses.tired));
+  }
+
+  if (/(خوشحالم|خوبم|عالی ام|عالی‌ام)/.test(text)) {
+    return finish(pick(responses.happy));
+  }
+
+  if (/(چون|به خاطر)/.test(text)) {
+    return finish(pick(responses.because));
+  }
+
+  if (/(میخوام|می خوام|می‌خوام|دوست دارم)/.test(text)) {
+    return finish(pick(responses.want));
+  }
+
+  if (/(فکر میکنم|فکر می کنم|به نظرم|به نظر من)/.test(text)) {
+    return finish(pick(responses.think));
   }
 
   const topic = detectTopic(text);
 
   if (topic) {
     state.topic = topic.name;
-    return pick(topic.replies);
+    return finish(pick(topic.replies));
   }
 
-  if (/^(آره|اره|بله|نه|خیر|شاید|نمیدونم|نمی دونم)$/.test(text)) {
-    if (state.lastQuestion) {
-      const previous = state.lastQuestion;
-      state.lastQuestion = null;
-      return `وقتی در جواب «${previous}» این را می‌گویی، می‌توانی کمی بیشتر توضیح بدهی؟`;
+  if (/(بیشتر بگم|بیشتر توضیح|بعدش چی|منظورم اینه|یعنی چی)/.test(text)) {
+    if (state.topic) {
+      return finish(
+        `داریم دربارهٔ ${state.topic} صحبت می‌کنیم. کدام بخش این موضوع برایت مهم‌تر است؟`
+      );
     }
+    return finish("می‌توانی منظورت را با جزئیات بیشتری توضیح بدهی؟");
+  }
+
+  if (/(چرا|دلیلش|علتش)/.test(text)) {
+    return finish(pick(responses.why));
+  }
+
+  if (/^(تو چی|شما چی|نظرت چیه|نظر تو)/.test(text)) {
+    return finish(
+      "به جای نظر من، برایم جالب است بدانم خودت دربارهٔ این موضوع چه فکری می‌کنی."
+    );
   }
 
   if (/^(من|برای من)/.test(text)) {
-    return `وقتی می‌گویی «${rawText}»، دوست داری بیشتر دربارهٔ کدام بخشش حرف بزنیم؟`;
+    return finish(
+      `وقتی می‌گویی «${rawText}»، دوست داری بیشتر دربارهٔ کدام بخشش حرف بزنیم؟`
+    );
   }
 
-  const answer = pick(responses.default);
-  state.lastQuestion = answer;
-  return answer;
+  if (state.topic) {
+    return finish(
+      `به نظرت این موضوع چه ارتباطی با چیزی که دربارهٔ ${state.topic} گفتی دارد؟`
+    );
+  }
+
+  return finish(pick(responses.default));
 }
 
 function addMessage(text, sender) {
@@ -237,21 +279,22 @@ form.addEventListener("submit", function(event) {
   input.value = "";
 
   const answer = respond(message);
-  state.history[state.history.length - 1].bot = answer;
 
   setTimeout(() => {
     addMessage(answer, "bot");
-  }, 300);
+  }, 250);
 });
 
 reset.addEventListener("click", function() {
   state = {
     topic: null,
     lastQuestion: null,
+    lastResponse: null,
     history: []
   };
 
   chat.innerHTML = "";
+
   addMessage(
     "سلام! دوباره شروع کنیم. دوست داری دربارهٔ چه چیزی صحبت کنی؟",
     "bot"
