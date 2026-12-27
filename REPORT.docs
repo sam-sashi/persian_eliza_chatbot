@@ -1,0 +1,299 @@
+# Artificial Intelligence Project Report
+
+## Design and Implementation of a Persian Chatbot Based on the ELIZA Model
+
+**Group Members:**
+- Homa Shoayee
+- Samin Shahsavar
+- Hadis Najafi Kia
+
+**Instructor:** Dr. Kazaki
+
+**Course:** Artificial Intelligence
+
+---
+
+# Abstract
+
+This project presents the design and implementation of a Persian chatbot inspired by the historical ELIZA program. Developed by Joseph Weizenbaum in 1966, ELIZA generated conversational responses by identifying keywords and applying predefined linguistic patterns.
+
+The main objective of this project was to preserve ELIZA's rule-based architecture while developing a Persian conversational system capable of detecting topics, reflecting parts of user statements, maintaining limited conversation history, and responding to short answers according to the conversational context.
+
+The core chatbot logic was implemented in Python, while a web-based interface was developed using HTML, CSS, and JavaScript.
+
+To evaluate the system, its web version was tested by nine respondents. The results indicated that maintaining the general conversation topic was a relative strength of the system. However, response naturalness, attention to previous messages, and human-like conversational behavior still require improvement.
+
+**Keywords:** ELIZA, Persian Chatbot, Artificial Intelligence, Rule-Based System, Natural Language Processing.
+
+# 1. Introduction and Problem Statement
+
+One of the fundamental questions in artificial intelligence is whether a machine can exhibit behavior similar to human behavior and whether such behavior necessarily implies genuine understanding.
+
+Chatbots provide a useful environment for examining this question because they communicate with users through natural language. However, generating an appropriate response does not necessarily mean that the system understands the semantic meaning of a message.
+
+ELIZA is one of the most important historical examples in this field. It demonstrated that a system could produce relatively natural conversations through predefined linguistic rules and patterns, even without human-like understanding.
+
+The main objective of this project is to investigate whether a rule-based system can create an acceptable and relatively coherent conversation without relying on a generative language model or possessing human-like understanding.
+
+# 2. Theoretical Background
+
+## 2.1. The ELIZA Program
+
+ELIZA was developed by Joseph Weizenbaum in 1966. It identified keywords and matched them with predefined patterns to generate responses, often reflecting the user's statement in the form of a question.
+
+For example, if a user says:
+
+"I am afraid of exams."
+
+The chatbot may respond:
+
+"Why are you afraid of exams?"
+
+This approach can create the appearance of meaningful dialogue, but it does not necessarily demonstrate genuine semantic understanding.
+
+## 2.2. The Turing Test
+
+The Turing Test is a framework for examining whether a machine can display conversational behavior similar to that of a human.
+
+In this project, response naturalness, relevance to user messages, and conversational continuity are considered relevant aspects of this concept.
+
+However, a claim of success in the Turing Test requires information about how accurately evaluators can distinguish humans from machines.
+
+The available project evaluation data do not directly record the number of correct and incorrect human-versus-chatbot identifications. Therefore, a Turing Test success rate cannot be calculated.
+
+## 2.3. The Chinese Room Argument
+
+In the Chinese Room thought experiment, John Searle argues that following formal rules to manipulate symbols does not necessarily mean understanding their meaning.
+
+This argument is directly related to ELIZA because the program can generate responses through linguistic rules without that performance alone proving semantic understanding.
+
+## 2.4. The Group's Working Definition of Intelligence
+
+Based on the group's theoretical discussion, intelligence is defined as the ability of a system, individually or collectively, to receive and process information, learn from experience, store and use knowledge, solve problems, and adapt to new situations across different environments in order to achieve goals, without necessarily requiring human-like understanding.
+
+This definition provides a framework for examining the capabilities and limitations of ELIZA in this project.
+
+# 3. System Design and Implementation
+
+## 3.1. General Architecture
+
+The system follows a rule-based architecture.
+
+First, the user's message is received and processed. The system then identifies the topic using keywords, linguistic patterns, and the current conversation state. Finally, an appropriate response is selected according to the detected topic and predefined conversational rules.
+
+The main processing stages are:
+
+1. Receiving the user's message.
+2. Normalizing Persian characters and removing unnecessary punctuation.
+3. Detecting the conversation topic using keywords and regular expressions.
+4. Applying rules related to feelings and common conversational patterns.
+5. Interpreting short answers according to the preceding question.
+6. Using limited conversation history to maintain topic continuity.
+7. Selecting and displaying an appropriate response.
+
+## 3.2. Implemented Features
+
+The Python implementation includes the following features:
+
+- Detection of topics such as university, exams, family, friends, the future, and feelings.
+- Normalization of selected Persian writing variations.
+- Identification of keywords and common expressions.
+- Reflection of selected pronouns and user expressions in generated responses.
+- Storage of a limited conversation history.
+- Context-sensitive handling of short answers such as yes, no, and I don't know.
+- Temporary retention of the current conversation topic.
+- Limited reference to previously discussed topics.
+- Separate response rules for situations such as anxiety, sadness, tiredness, and confusion.
+- Partial reduction of repeated recent responses.
+- Minor random variations in some generated responses.
+
+## 3.3. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Implementation of the core chatbot logic |
+| Regular Expressions | Detection of linguistic patterns and keywords |
+| HTML | Structure of the user interface |
+| CSS | Visual design and styling |
+| JavaScript | Browser-based conversational logic |
+| GitHub | Code management and project hosting |
+| GitHub Pages | Deployment of the web version |
+
+## 3.4. Web-Based Implementation
+
+A web-based interface was developed to make the chatbot easier to access.
+
+The interface allows users to send messages, view chatbot responses, and restart conversations.
+
+The web version was developed using HTML, CSS, and JavaScript and deployed through GitHub Pages. The conversation is processed in the browser, so users do not need to install Python to use the web version.
+
+# 4. System Evaluation
+
+To examine the chatbot's performance and user experience, its web version was evaluated by nine respondents.
+
+The evaluation focused on response naturalness, relevance to user messages, attention to previous messages, conversation-topic retention, response repetition, and similarity to human conversation.
+
+## 4.1. Quantitative Results
+
+The frequency distributions recorded in the evaluation workbook are presented below.
+
+| Evaluation Criterion | Valid Responses | Positive | Medium | Negative |
+|---|---:|---:|---:|---:|
+| Response naturalness | 9 | 3 (33%) | 3 (33%) | 3 (33%) |
+| Relevance to user messages | 9 | 4 (44%) | 3 (33%) | 2 (22%) |
+| Attention to previous messages | 9 | 3 (33%) | 3 (33%) | 3 (33%) |
+| Conversation-topic retention | 9 | 6 (67%) | 0 | 3 (33%) |
+| Human-like conversational behavior | 9 | 3 (33%) | 3 (33%) | 3 (33%) |
+
+For these criteria, "High" and "Very High" responses are classified as positive, "Medium" as neutral, and "Low" and "Very Low" as negative.
+
+### Response Repetition
+
+Eight valid responses were available for this criterion because one respondent selected two options.
+
+- Five respondents (62.5%) rated repetition as low or very low.
+- One respondent (12.5%) selected the medium option.
+- Two respondents (25%) rated repetition as very high.
+
+These results indicate that repetition was not the main problem for all users, although it was noticeable for some respondents.
+
+## 4.2. Interpretation of Results
+
+### Response Naturalness
+
+User evaluations of response naturalness were evenly distributed. Three respondents gave positive ratings, three gave medium ratings, and three gave negative ratings.
+
+This indicates that conversational naturalness remains an area requiring improvement.
+
+### Relevance to User Messages
+
+According to the frequency table, four respondents rated response relevance positively, three gave medium ratings, and two gave negative ratings.
+
+This suggests that the system generated relevant responses in many cases, although accurately identifying the user's intended meaning remains a limitation.
+
+### Attention to Previous Messages
+
+The frequency distribution shows three positive, three medium, and three negative ratings.
+
+This result indicates that using conversation history and incorporating relevant previous information into new responses remain areas requiring improvement.
+
+### Conversation-Topic Retention
+
+This criterion achieved the strongest result among the evaluated features.
+
+Six out of nine respondents, approximately 67%, rated the system's ability to maintain the conversation topic as high or very high.
+
+This suggests that the chatbot was relatively successful in detecting and following the general topic of a conversation.
+
+### Human-Like Conversational Behavior
+
+Three respondents gave positive ratings, three gave medium ratings, and three gave negative ratings.
+
+Therefore, the system did not provide a consistently convincing human-like conversational experience for all users.
+
+## 4.3. Qualitative User Feedback
+
+The open-ended responses identified several important issues:
+
+- Some users reported that the chatbot focused too much on unimportant details and failed to identify the main point of a message.
+- One response highlighted difficulties in continuing a conversation and insufficient attention to previous user statements.
+- A bookish tone and excessive punctuation were identified as factors that reduced conversational naturalness.
+- One suggestion was to use empathetic expressions such as "I understand" or "I see" appropriately.
+- Some comments expressed general dissatisfaction with the conversational experience.
+
+These comments are consistent with several quantitative findings and suggest that improving conversational memory, intent recognition, and response style should be development priorities.
+
+## 4.4. Statistical Analysis Limitations
+
+Some inconsistencies exist between the frequency tables and the written management summary in the Excel workbook.
+
+For example, the frequency table for response relevance shows four positive ratings, whereas the management summary reports only two positive ratings.
+
+Similarly, some written descriptions for response naturalness, attention to previous messages, and human-like behavior do not fully match the counts calculated from their frequency distributions.
+
+In this report, the frequency tables have been used as the basis for calculations, and the inconsistencies have been explicitly acknowledged.
+
+The evaluation also involved a limited number of respondents. Therefore, its results are more appropriate for identifying initial issues than for making broad generalizations about all users.
+
+# 5. System Limitations
+
+Despite its implemented features, the system has several limitations:
+
+1. **Lack of genuine semantic understanding:** The system generates responses through predefined rules and patterns rather than human-like comprehension.
+
+2. **Limited topic coverage:** Responses depend on the topics and rules explicitly defined in the system.
+
+3. **Imperfect intent recognition:** The chatbot may focus on secondary details and fail to identify the main purpose of a message.
+
+4. **Limited use of conversation history:** The system can partially maintain the general topic, but making precise use of previous messages still requires improvement.
+
+5. **Imperfect conversational naturalness:** Formal or repetitive wording may make the conversation feel artificial.
+
+6. **Lack of general learning:** The system does not acquire general knowledge from conversations in the way a learning model does.
+
+7. **Limited reasoning capabilities:** The chatbot is not capable of independent reasoning or solving complex problems.
+
+# 6. Relationship to Artificial Intelligence Concepts
+
+The evaluation results demonstrate that a system's ability to generate acceptable responses and maintain a conversation topic does not necessarily imply genuine language understanding or general intelligence.
+
+From the perspective of the Turing Test, maintaining a conversation topic and producing relevant responses can contribute to human-like behavior.
+
+In this project, six out of nine respondents rated topic retention as high or very high. Three respondents also rated the chatbot's similarity to human conversation at the same levels.
+
+However, since the number of correct and incorrect human-versus-chatbot identifications was not directly recorded, no definitive conclusion can be made about the system's success in the Turing Test.
+
+From the perspective of the Chinese Room argument, ELIZA demonstrates symbol processing through predefined rules. The system can generate appropriate responses based on keywords and linguistic patterns, but this alone does not establish semantic understanding.
+
+According to the group's working definition of intelligence, ELIZA demonstrates some aspects of information processing and limited use of conversational context. However, it remains restricted in learning from experience, effectively using previous knowledge, solving problems, and adapting to new situations.
+
+Therefore, ELIZA can be considered an example of limited intelligent behavior rather than general intelligence.
+
+# 7. Recommendations for Improvement
+
+Based on the evaluation results, the following improvements are recommended:
+
+- Strengthen conversational memory and the use of relevant previous messages.
+- Improve recognition of the user's main intent and prioritization of important information.
+- Ask clarifying questions when a message is ambiguous instead of generating speculative responses.
+- Make the conversational tone more natural and reduce unnecessary punctuation.
+- Increase response variety and control the repetition of predefined phrases.
+- Use empathetic expressions appropriately when responding to emotional messages.
+- Repeat the evaluation after implementing improvements.
+- Compare the Python and JavaScript versions using identical inputs to verify behavioral consistency.
+
+# 8. Conclusion
+
+This project designed and implemented a Persian chatbot based on the historical ELIZA model.
+
+The system was developed using Python, while its web version was implemented using HTML, CSS, and JavaScript. Features such as topic detection, sentence reflection, limited conversation history, and context-sensitive responses to short answers were included to improve the conversational experience.
+
+In the evaluation involving nine respondents, conversation-topic retention achieved the strongest result, with 67% positive ratings.
+
+In contrast, response naturalness, attention to previous messages, and human-like conversational behavior received mixed evaluations. Qualitative feedback also highlighted issues such as a bookish tone, weak conversational continuity, and difficulty identifying the user's main intent.
+
+Overall, this project demonstrates that a rule-based system can simulate certain aspects of intelligent conversational behavior. However, generating appropriate responses should not be equated with genuine understanding or general intelligence.
+
+ELIZA remains a valuable historical and educational example for studying the distinction between symbol processing, intelligent behavior, and broader cognitive abilities.
+
+# 9. References
+
+1. Weizenbaum, J. (1966). ELIZA—A Computer Program for the Study of Natural Language Communication Between Man and Machine. Communications of the ACM, 9(1), 36–45.
+
+2. Turing, A. M. (1950). Computing Machinery and Intelligence. Mind, 59(236), 433–460.
+
+3. Searle, J. R. (1980). Minds, Brains, and Programs. Behavioral and Brain Sciences, 3(3), 417–457.
+
+4. Legg, S., & Hutter, M. (2007). A Collection of Definitions of Intelligence. Frontiers in Artificial Intelligence and Applications, 157, 17–24.
+
+5. Python Documentation: https://docs.python.org/3/
+
+6. MDN Web Docs: https://developer.mozilla.org/
+
+# 10. AI Usage Disclosure
+
+ChatGPT was used as an assisting tool during project development for code review, debugging support, conceptual explanations, structural improvement suggestions, and documentation preparation.
+
+The project members remained responsible for decisions regarding the final project structure, conversational rules, review of suggestions, and the correctness of the final implementation.
+
+The use of an AI assistant during development does not mean that the chatbot itself uses a generative language model. The chatbot's internal logic remains based on predefined rules and patterns.
